@@ -1,55 +1,63 @@
-# 斩
+# 斬 ZAN
 
-2D 横版 1v1 武士对决，一击必杀。Phaser 3 + TypeScript + Vite。
+A 2D side-view samurai duel where every hit is lethal. Read your opponent's wind-up, guard high or low, slip away with a flash step — one clean cut ends the round.
 
-## 运行
+**▶ Play in your browser: https://jsluvdog.github.io/zan/**
+
+No download or install. Keyboard required (no touch controls yet). Sound starts after your first key press.
+
+## Modes
+
+- **Single player** — duel computer-controlled samurai. Every enemy rolls its own temperament, so no two fight quite alike. A story campaign is planned.
+- **Two players** — local versus on one keyboard. Online play is planned.
+
+From the title screen pick a mode, then choose your samurai and sword and ready up.
+
+## Controls
+
+| Action | Player 1 | Player 2 |
+| --- | --- | --- |
+| Move | `A` / `D` | `←` / `→` |
+| Jump | `W` | `↑` |
+| High slash | `J` | `,` |
+| Low slash | `K` | `.` |
+| High guard | `L` | `/` |
+| Low guard | `S` | `↓` |
+| Flash step | double-tap `A` or `D` | double-tap `←` or `→` |
+
+| Anywhere | Key |
+| --- | --- |
+| Restart the duel | `R` |
+| Back to the title screen | `Esc` |
+
+Menus: `A` / `D` (or arrow keys) to choose, `J` or `Enter` to confirm. Player 2 uses the arrow keys and `,` on the select screen.
+
+## How to fight
+
+- **One hit kills.** A blade only counts when it actually touches the body, and only in front of the swordsman — get behind someone and their swing passes you by.
+- **Guard is a reaction.** Each slash has a visible wind-up. Raise the guard at the right height (high for the overhead cut, low for the leg sweep) as the blade comes down. A parry that catches the blade staggers the attacker; one that catches nothing leaves you open for a moment.
+- **Switch guard once.** While a guard is up, press the other guard key to move it to the other height and restart its timer. Only once per guard.
+- **Charge a slash.** Hold `J` or `K` to keep the blade raised; release to cut. Use it to bait a guard.
+- **Flash step to escape.** Double-tap a direction for a short invulnerable dash. It also gets you out of a failed parry or a parried slash, but it has a cooldown.
+- **Jump.** A jump clears a low sweep, and you can guard and slash in the air.
+- When blades land on each other at the same moment, they clash and both fighters are thrown back.
+
+## Run it locally
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # 类型检查 + 打包到 dist/
+npm run build    # type-check and bundle into dist/
 ```
 
-## 操作（里程碑 1）
+Every push to `main` rebuilds the game and publishes it to GitHub Pages.
 
-| 动作 | 按键 |
-| --- | --- |
-| 左 / 右移动 | `A` / `D` |
-| 跳 | `W` |
+The development build adds creator-only keys in single player: `[` / `]` change the number of enemies, `-` / `=` change difficulty, `\` toggles a practice drill. They are not in the published game.
 
-按键在 `src/config.ts` 的 `keys` 里改。
+## Under the hood
 
-## 里程碑
+Phaser 3, TypeScript and Vite. The game renders at 320×180 and scales up with crisp pixels. Fighters are posed from a small procedural skeleton and drawn as silhouettes every frame — there are no sprite sheets. The simulation runs at a fixed 60 Hz with render interpolation; fallen fighters become Matter.js ragdolls that can lose limbs. Sound is synthesized in the browser.
 
-- [x] 1. 工程搭建、一个可操控角色、地面、镜头
-- [ ] 2. 两个角色、攻击判定框 / 受击框、一击必杀、回合重置
-- [ ] 3. 格挡与闪避
-- [ ] 4. AI 对手（状态机：接近、诱骗、进攻、防守）
-- [ ] 5. 打击感与特效（顿帧、震屏、击杀慢动作）
-- [ ] 6. 菜单、比分、双人模式
+All tunable values live in [`src/config.ts`](src/config.ts). [`FILEMAP.md`](FILEMAP.md) lists what every file does.
 
-## 结构
-
-```
-src/
-  config.ts              所有可调常量都在这一个文件里（速度、重力、镜头、按键、配色…）
-  main.ts                Phaser 启动配置
-  scenes/DuelScene.ts    对决场景：固定步长模拟 + 插值渲染
-  game/Fighter.ts        角色：移动、跳跃、占位矩形
-  game/KeyboardControls.ts  键盘 → 每步的操作意图
-  game/CameraRig.ts      镜头跟随与像素对齐
-  game/stage.ts          占位场景（天空、远山、地面、草），全部用代码生成
-  game/layers.ts         渲染层级
-```
-
-## 参考视频里量出来的数据
-
-`video demo/斩.mp4`（1920×1080，60 fps）逐帧测量的结果，后面的里程碑按这个对齐：
-
-- 原生画面是 **320×180**，放大 6 倍到 1080p —— 本项目用同样的内部分辨率，最近邻放大。
-- 角色高约 **45 px**（屏幕高度的 1/4），地面线在 y ≈ 143–147（屏幕 80% 处）。
-- 1v1 的场地很小（火焰关的平台约 180 px 宽）；场地比屏幕宽时镜头平滑跟随。
-- 剪影关：暗红渐变天空 + 纯黑角色 + 前景草丛盖住脚。
-- 刀光是半透明的白色月牙形，持续约 0.2–0.3 秒；血是带重力的像素颗粒，会留在场景里。
-
-所有美术都是原创的，目前是占位矩形。
+All art and audio are original.
