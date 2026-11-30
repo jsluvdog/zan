@@ -4,6 +4,7 @@ index.html - page shell with the #game mount point, loads src/main.ts
 package.json - scripts (dev, build, preview) and dependencies (phaser 3, vite, typescript)
 vite.config.ts - Vite config (relative base, dev port 5173)
 tsconfig.json - strict TypeScript settings
+.github/workflows/deploy.yml - builds the game and publishes it to GitHub Pages on every push to main
 .claude/launch.json - preview-server entries (dev 5173, preview 4173)
 README.md - project overview, controls, milestone checklist (Chinese)
 src/main.ts - bootstrap only: Phaser.Game config, registers DuelScene, dev-only window.__game
